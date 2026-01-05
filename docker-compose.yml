@@ -1,0 +1,20 @@
+name: "itop-all-in-one"
+
+services:
+  itop:
+    image: vbkunin/itop:latest
+    ports:
+      - "8009:80"
+    volumes:
+      - ./itop/conf:/var/www/html/conf
+      - ./itop/extensions:/var/www/html/extensions
+      - db-volume:/var/lib/mysql
+    environment:
+      MYSQL_PASS: AKRjakarta2025 # or grep the generated password from the log when the container is first started.
+    post_start:
+      - command: chown -R www-data:www-data /var/www/html/conf
+        user: root
+    restart: unless-stopped
+
+volumes:
+  db-volume:
